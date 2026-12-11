@@ -1,0 +1,4 @@
+project_id = "quoteproof"
+
+[auth]
+site_url = "https://quoteproof-eight.vercel.app"

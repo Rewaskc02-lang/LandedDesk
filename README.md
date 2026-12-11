@@ -19,7 +19,7 @@ Enter a request and two supplier quotes using the displayed CSV headers. A quote
 
 ## Accounts and snapshots
 
-For private saved comparisons, copy `.env.example` to `.env.local`, set the Supabase URL and publishable key, and apply the [database migration](supabase/migrations/202612110001_quoteproof.sql) to a QuoteProof Supabase project. Enable email/password in Supabase Auth and configure the deployed site URL for email confirmation. A buyer may use the sample, imports, match review, and CSV export before signing in. The app sends a quote to the server when the buyer chooses **Save snapshot**. Snapshots are immutable, account-scoped, and safe to retry.
+For private saved comparisons, copy `.env.example` to `.env.local`, set the Supabase URL and publishable key, and apply the [database migration](supabase/migrations/202612110001_quoteproof.sql) to a QuoteProof Supabase project. Enable email/password and set the deployed site URL for email confirmation. Public account registration requires a custom SMTP provider. The built-in mail service limits delivery to project team addresses. A buyer may use the sample, imports, match review, and CSV export before signing in. The app sends a quote to the server when the buyer chooses **Save snapshot**. Snapshots are immutable, account-scoped, and safe to retry. [Supabase email delivery](https://supabase.com/docs/guides/auth/auth-smtp)
 
 ## AI and open source
 
@@ -37,7 +37,7 @@ sh tests/check-postgres.sh
 node experiments/quoteproof-matching.ts
 ```
 
-The Postgres test uses a temporary local database. The matching benchmark downloads public model weights if they are missing. [Phase checklist](tasks/quoteproof/todo.md)
+The Postgres test uses a temporary local database. The matching benchmark downloads public model weights if they are missing. In 30 synthetic cases, the deployed ranking algorithm placed the expected row in its top three 17 times, compared with five for keywords alone. The suggested rows remain optional and require buyer confirmation. Hosted testing with synthetic accounts verified authenticated saves, repeat requests, reopening reports, and account isolation. [Phase checklist](tasks/quoteproof/todo.md)
 
 ## Pilot scope
 
