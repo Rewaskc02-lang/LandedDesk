@@ -17,6 +17,7 @@
 - CSV import and row correction through the editable CSV fields pass the parser suite. Hosted sign-in and browser interaction still need an end-to-end run.
 - The embedding worker and manual approval are implemented. In 30 synthetic comparisons, top-three recall was 5/30 for keywords, 17/30 for the shipping MiniLM model and 20/30 for an alternate BGE model. The 90% target remains open. The folding/stackable regression passes.
 - Snapshot persistence uses immutable records and idempotent IDs, so edits create a distinct snapshot instead of overwriting an older version. Temporary Postgres passed account isolation and duplicate-save tests. Reopening via the hosted app still needs configured Supabase Auth and deployment verification.
+- Vercel production and the public GitHub repository are live. The signed-out sample, import screen and saved-list screen returned HTTP 200, and the production sample returned both expected totals. Interactive browser verification, the personal-domain release link and the video remain separate checks.
 
 ## Checkpoint
 

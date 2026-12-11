@@ -4,6 +4,8 @@ Compare how much a purchase will actually cost across two suppliers. QuoteProof 
 
 The built-in sample compares ₹5,160 for 108 packed items with ₹5,000 for exactly 100 items. The original supplier lines and charge assumptions stay visible.
 
+[Open the live sample](https://quoteproof-eight.vercel.app/) · [Start a comparison](https://quoteproof-eight.vercel.app/compare)
+
 ## Run locally
 
 ```sh
