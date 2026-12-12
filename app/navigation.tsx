@@ -9,16 +9,15 @@ export function Navigation() {
     <div className="shell top-inner">
       <Link className="brand" href="/" aria-label="QuoteProof home">
         <span className="mark" aria-hidden="true"><i /><i /><i /></span>
-        QuoteProof<span className="brand-dot" aria-hidden="true">.</span>
+        QuoteProof
       </Link>
       <nav aria-label="Workspace">
         <Link href="/" aria-current={path === "/" ? "page" : undefined}>Overview</Link>
-        <Link href="/saved" aria-current={path.startsWith("/saved") ? "page" : undefined}>Saved comparisons</Link>
+        <Link href="/compare" aria-current={path === "/compare" ? "page" : undefined}>Compare</Link>
+        <Link href="/saved" aria-current={path.startsWith("/saved") ? "page" : undefined}>Saved</Link>
         <Link href="/account" aria-current={path === "/account" ? "page" : undefined}>Account</Link>
       </nav>
-      <Link className="button nav-cta" href="/compare" aria-current={path === "/compare" ? "page" : undefined}>
-        <span aria-hidden="true">+</span> New comparison
-      </Link>
+      <a className="nav-source quiet-link" href="https://github.com/Rewaskc02-lang/quoteproof">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 }

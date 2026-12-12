@@ -23,8 +23,15 @@ export function Workspace() {
   const [busy, setBusy] = useState(false)
   const [exampleLoaded, setExampleLoaded] = useState(false)
   const [formVersion, setFormVersion] = useState(0)
+  const [editing, setEditing] = useState(true)
   const worker = useRef<Worker | null>(null)
+  const formHeading = useRef<HTMLHeadingElement>(null)
+  const reviewHeading = useRef<HTMLHeadingElement>(null)
+  const hasComparison = Boolean(comparison)
   useEffect(() => () => worker.current?.terminate(), [])
+  useEffect(() => {
+    if (hasComparison) (editing ? formHeading : reviewHeading).current?.focus()
+  }, [editing, hasComparison])
 
   function importComparison(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -53,6 +60,7 @@ export function Workspace() {
       worker.current = null
       setBusy(false)
       setAiStatus("")
+      setEditing(false)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Check the comparison inputs.")
     }
@@ -99,9 +107,9 @@ export function Workspace() {
   }
 
   return <>
-    <form className="panel import-panel" key={formVersion} onSubmit={importComparison}>
+    <form className="panel import-panel" hidden={!editing} key={formVersion} onSubmit={importComparison}>
       <div className="actions">
-        <h2>Import your quotes</h2>
+        <h2 ref={formHeading} tabIndex={-1}>Import your quotes</h2>
         <button type="button" className="secondary" onClick={() => {
           setExampleLoaded(true)
           setFormVersion((version) => version + 1)
@@ -134,16 +142,24 @@ export function Workspace() {
       {error && <p className="issue" role="alert">{error}</p>}
       <div className="import-footer"><button type="submit">Import comparison <span aria-hidden="true">→</span></button></div>
     </form>
-    {comparison && <>
+    {comparison && !editing && <>
       <section className="panel">
-        <div className="actions"><h2>Confirm item matches</h2><button type="button" disabled={busy} onClick={suggest}>Suggest with AI</button></div>
+        <div className="actions">
+          <h2 ref={reviewHeading} tabIndex={-1}>Confirm item matches</h2>
+          <div className="review-actions">
+            <button type="button" className="secondary" onClick={() => { setError(""); setEditing(true) }}>Edit quote inputs</button>
+            <button type="button" disabled={busy} onClick={suggest}>Suggest with AI</button>
+          </div>
+        </div>
+        <p>Choose the supplier rows that match each requested item. Confirmed rows are included in the totals below.</p>
         {aiStatus && <p role="status">{aiStatus}</p>}
+        {error && <p className="issue" role="alert">{error}</p>}
         {comparison.items.map((item) => <fieldset key={item.id} className="match-fields">
           <legend>{item.description} · {item.quantity} needed</legend>
           {comparison.quotes.map((quote, index) => {
             const preferred = suggestions[index]?.[item.id] ?? []
             const ordered = [...preferred.map((id) => quote.lines.find((line) => line.id === id)!), ...quote.lines.filter((line) => !preferred.includes(line.id))]
-            return <label key={index}>{quote.name}<select value={quote.matches[item.id] ?? ""}
+            return <label key={index}>{quote.name}<select aria-label={`${quote.name} match for ${item.description}`} value={quote.matches[item.id] ?? ""}
               onChange={(event) => choose(index, item.id, event.target.value)}>
               <option value="">No match confirmed</option>
               {ordered.map((line) => {

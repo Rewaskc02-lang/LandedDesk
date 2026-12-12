@@ -6,6 +6,19 @@ The built-in sample compares ₹5,160 for 108 packed items with ₹5,000 for exa
 
 [Open the live sample](https://quoteproof-eight.vercel.app/) · [Start a comparison](https://quoteproof-eight.vercel.app/compare)
 
+![QuoteProof sample showing two supplier totals, the order decision, and the original quote rows](docs/quoteproof-preview.webp)
+
+## Portfolio walkthrough
+
+The sample shows the central product decision. Atlas quotes a lower single-unit price, but its pack size pushes the order to 108 units. Once shipping is added, Foundry is ₹160 cheaper. Open a source row to see where an item name and pack price came from, then load the same inputs in the comparison workspace.
+
+| Layer | What to inspect |
+| --- | --- |
+| Interface | [Comparison workspace](app/compare/workspace.tsx) moves from CSV review to match confirmation and restores input editing when needed. [Quote report](app/quote-report.tsx) presents the same calculations in the sample, current workspace, and saved reports. |
+| Pricing | [Comparison engine](lib/comparison.ts) uses integer minor units. It leaves the result unresolved when a quote is incomplete or the currencies differ. |
+| AI | [Browser worker](app/compare/matcher.worker.ts) ranks candidate matches with MiniLM. A buyer confirms the source row before it affects a total. |
+| Backend | [Snapshot endpoint](app/api/snapshots/route.ts) validates the comparison before it writes. [Postgres policies](supabase/migrations/202612110001_quoteproof.sql) enforce account ownership and keep snapshots immutable. |
+
 ## Run locally
 
 ```sh

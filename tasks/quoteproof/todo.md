@@ -1,7 +1,7 @@
 # QuoteProof delivery checklist
 
 - [x] **1. Ship a read-only sample comparison.** Verified the rendered sample, pack rounding, minimum orders and the ₹5,000 versus ₹5,160 total in the calculator suite.
-- [ ] **2. Import and edit a private comparison.** Hosted authentication and owner isolation passed with synthetic accounts. CSV import and correction passed parser tests. The combined interactive browser flow remains to be verified. Dependencies: 1.
+- [x] **2. Import and edit a private comparison.** Chromium verified importing the example, editing its shipping charge, confirming both source rows and recalculating the total. Hosted authentication and owner isolation passed with synthetic accounts.
 - [ ] **3. Review semantic matches.** Show evidence and conflicts, let the buyer confirm or correct, and compare the held-out match set against the baseline. Verify the folding versus stackable chair case and manual matching during a model outage. Dependencies: 2.
 
 ## Checkpoint
@@ -17,7 +17,7 @@
 - CSV import and row correction through the editable CSV fields pass the parser suite. Hosted sign-in and browser interaction still need an end-to-end run.
 - The embedding worker and manual approval are implemented. In 30 synthetic comparisons, top-three recall was 5/30 for keywords, 17/30 for the shipping MiniLM model and 20/30 for an alternate BGE model. The 90% target remains open. The folding/stackable regression passes.
 - Supabase Auth and Postgres are configured in production. Two synthetic accounts passed sign-in, save, retry, open, and account-isolation checks. Public email registration still needs custom SMTP.
-- Vercel production, the public GitHub repository and the [personal portfolio link](https://www.rewaskhatri.dev/) are live and verified. The signed-out sample, import screen and saved-list screen returned HTTP 200, and the production sample returned both expected totals. Interactive browser verification and the video remain open.
+- Vercel production, the public GitHub repository and the [personal portfolio link](https://www.rewaskhatri.dev/) are live. Chromium verified keyboard access, responsive layout from 320 to 1440 pixels, import, editing, manual matching and CSV export. The local production build also loaded the AI worker and returned suggestions. The video remains open.
 
 ## Checkpoint
 

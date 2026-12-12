@@ -7,26 +7,24 @@ export default function Home() {
   return <>
     <section className="hero" aria-labelledby="home-title">
       <div className="hero-copy">
-        <p className="eyebrow hero-label"><span aria-hidden="true" /> Supplier quote comparison</p>
-        <h1 id="home-title">See what the order <em>really costs.</em></h1>
-        <p>Compare supplier quotes with pack sizes, minimum orders, shipping, and tax included in the calculation.</p>
+        <h1 id="home-title">Know the real cost<br className="hero-break" /> before you order<span>.</span></h1>
+        <p>Compare two supplier quotes, down to the last pack. See what you’ll pay after minimum orders, shipping, and tax.</p>
         <div className="hero-actions">
-          <Link className="button" href="/compare">Start a comparison <span aria-hidden="true">↗</span></Link>
-          <a className="button secondary" href="#sample">View example <span aria-hidden="true">↓</span></a>
+          <Link className="button" href="/compare">New comparison <span aria-hidden="true">↗</span></Link>
+          <a className="quiet-link" href="#sample">Explore the sample <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div className="hero-art" aria-hidden="true">
-        <span className="art-corner art-corner-top" /><span className="art-corner art-corner-bottom" />
         <Image src="/quoteproof-pixel.png" alt="" width={160} height={114} unoptimized priority />
       </div>
     </section>
     <section className="sample-section" id="sample" aria-labelledby="sample-title">
       <header className="section-heading">
         <div>
-          <p className="eyebrow">Sample comparison</p>
           <h2 id="sample-title">Cabinet hardware order</h2>
+          <p>100 handles <span aria-hidden="true">/</span> Two suppliers <span aria-hidden="true">/</span> INR</p>
         </div>
-        <p>100 handles <span aria-hidden="true">·</span> Two suppliers <span aria-hidden="true">·</span> INR</p>
+        <span className="sample-tag"><span aria-hidden="true" /> Sample comparison</span>
       </header>
       <QuoteReport comparison={sample} embedded />
     </section>
