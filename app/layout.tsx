@@ -4,6 +4,7 @@ import { Navigation } from "./navigation"
 import "./style.css"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://landeddesk.vercel.app"),
   title: { default: "LandedDesk", template: "%s · LandedDesk" },
   description: "Compare supplier quotes by what the order actually costs.",
 }
@@ -16,7 +17,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <footer className="footer">
       <div className="shell">
         <span>LandedDesk</span>
-        <a href="https://github.com/Rewaskc02-lang/quoteproof">View source <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Rewaskc02-lang/LandedDesk">View source <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
   </body></html>
