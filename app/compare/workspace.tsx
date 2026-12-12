@@ -99,7 +99,7 @@ export function Workspace() {
   }
 
   return <>
-    <form className="panel" key={formVersion} onSubmit={importComparison}>
+    <form className="panel import-panel" key={formVersion} onSubmit={importComparison}>
       <div className="actions">
         <h2>Import your quotes</h2>
         <button type="button" className="secondary" onClick={() => {
@@ -132,7 +132,7 @@ export function Workspace() {
         }} /></label>
       </fieldset>)}</div>
       {error && <p className="issue" role="alert">{error}</p>}
-      <button type="submit">Import comparison</button>
+      <div className="import-footer"><button type="submit">Import comparison <span aria-hidden="true">→</span></button></div>
     </form>
     {comparison && <>
       <section className="panel">

@@ -5,28 +5,33 @@ function chargeLabel(charge: Charge, currency: Currency) {
   return charge === null ? "Unknown" : money(charge, currency)
 }
 
-export function QuoteReport({ comparison }: { comparison: Comparison }) {
+export function QuoteReport({ comparison, embedded = false }: { comparison: Comparison; embedded?: boolean }) {
   const result = compare(comparison)
   const reports = [result.first, result.second]
   const winner = result.outcome === "first" ? 0 : result.outcome === "second" ? 1 : null
+  const ReportHeading = embedded ? "h3" : "h2"
+  const SupplierHeading = embedded ? "h4" : "h3"
   return <>
-    <section className="decision" aria-label="Comparison result">
-      <div>
-        <p className="eyebrow">Order comparison</p>
-        <h2>{winner !== null ? `${comparison.quotes[winner].name} has the lower total` :
-          result.outcome === "tie" ? "Both quotes have the same total" : "No comparable winner yet"}</h2>
+    <section className="decision" data-ranked={winner !== null} aria-label="Comparison result">
+      <span className="result-icon" aria-hidden="true">{winner !== null ? "↘" : result.outcome === "tie" ? "=" : "!"}</span>
+      <div className="decision-copy">
+        <ReportHeading>{winner !== null ? `${comparison.quotes[winner].name} has the lower total` :
+          result.outcome === "tie" ? "Both quotes have the same total" : "No comparable winner yet"}</ReportHeading>
         <p>{result.outcome === "currency" ? "The quotes use different currencies." :
           result.outcome === "incomplete" ? "Confirm every requested item, shipping and tax for both suppliers." :
           "Both quotes cover the full request. Totals include confirmed shipping and tax."}</p>
       </div>
       {winner !== null && result.difference !== null &&
-        <div className="saving"><strong>{money(result.difference, comparison.quotes[winner].currency)}</strong> less to order</div>}
+        <div className="saving"><strong>{money(result.difference, comparison.quotes[winner].currency)}</strong><span>less to order</span></div>}
     </section>
     <div className="quote-grid">{comparison.quotes.map((quote, index) => {
       const { subtotal, total, covered } = reports[index]
-      return <section className="quote-card" key={index}>
-        <p className="eyebrow">{index === winner ? "Lower total" : `Supplier ${index === 0 ? "A" : "B"}`}</p>
-        <h3>{quote.name}</h3>
+      return <section className="quote-card" data-winner={index === winner} key={index}>
+        <div className="quote-card-top">
+          <span className="supplier-id" aria-label={`Supplier ${index === 0 ? "A" : "B"}`}>{index === 0 ? "A" : "B"}</span>
+          {index === winner && <span className="winning-tag">Lower total</span>}
+        </div>
+        <SupplierHeading>{quote.name}</SupplierHeading>
         <div className="total">{total === null ? "Pending" : money(total, quote.currency)}</div>
         <dl>
           <div><dt>Matched subtotal</dt><dd>{money(subtotal, quote.currency)}</dd></div>
@@ -36,7 +41,7 @@ export function QuoteReport({ comparison }: { comparison: Comparison }) {
         </dl>
       </section>
     })}</div>
-    <h2 className="section-title">Line-by-line comparison</h2>
+    <ReportHeading className="section-title">Line-by-line comparison</ReportHeading>
     <div className="table-wrap" tabIndex={0} role="region" aria-label="Supplier comparison table">
       <table>
         <thead><tr><th scope="col">Requested item</th>{comparison.quotes.map((quote, index) =>
@@ -50,7 +55,7 @@ export function QuoteReport({ comparison }: { comparison: Comparison }) {
               {issue && <strong className="issue">{issue}</strong>}
               {order && source && <>
                 <strong>{money(order.subtotal, currency)}</strong>
-                <small>{order.packs} × {money(source.packPrice, currency)} per pack of {source.packSize}</small>
+                <small>{order.packs} {order.packs === 1 ? "pack" : "packs"} × {money(source.packPrice, currency)} · {source.packSize} per pack</small>
                 <small>{order.units} supplied · {order.surplus} extra</small>
                 <details><summary>Original quote row</summary>{source.description}</details>
               </>}

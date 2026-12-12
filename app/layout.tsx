@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
+import { Navigation } from "./navigation"
 import "./style.css"
 
 export const metadata: Metadata = {
@@ -9,10 +10,14 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>
-    <header className="top"><div className="shell">
-      <a className="brand" href="/"><span className="mark" aria-hidden="true">Q</span>QuoteProof</a>
-      <nav aria-label="Workspace"><a href="/">Sample</a><a href="/compare">New comparison</a><a href="/saved">Saved</a><a href="/account">Account</a></nav>
-    </div></header>
-    <main className="shell">{children}</main>
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <Navigation />
+    <main className="shell" id="main-content">{children}</main>
+    <footer className="footer">
+      <div className="shell">
+        <span>QuoteProof</span>
+        <a href="https://github.com/Rewaskc02-lang/quoteproof">View source <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
   </body></html>
 }
