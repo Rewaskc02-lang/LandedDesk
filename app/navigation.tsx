@@ -7,9 +7,9 @@ export function Navigation() {
   const path = usePathname()
   return <header className="top">
     <div className="shell top-inner">
-      <Link className="brand" href="/" aria-label="QuoteProof home">
-        <span className="mark" aria-hidden="true"><i /><i /><i /></span>
-        QuoteProof
+      <Link className="brand" href="/" aria-label="LandedDesk home">
+        <span className="mark" aria-hidden="true"><i /></span>
+        LandedDesk
       </Link>
       <nav aria-label="Workspace">
         <Link href="/" aria-current={path === "/" ? "page" : undefined}>Overview</Link>

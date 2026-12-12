@@ -8,7 +8,7 @@ export default function Home() {
     <section className="hero" aria-labelledby="home-title">
       <div className="hero-copy">
         <h1 id="home-title">Know the real cost<br className="hero-break" /> before you order<span>.</span></h1>
-        <p>Compare two supplier quotes, down to the last pack. See what you’ll pay after minimum orders, shipping, and tax.</p>
+        <p>Compare supplier quotes, test quantities against your budget, and download the packs to order.</p>
         <div className="hero-actions">
           <Link className="button" href="/compare">New comparison <span aria-hidden="true">↗</span></Link>
           <a className="quiet-link" href="#sample">Explore the sample <span aria-hidden="true">↓</span></a>

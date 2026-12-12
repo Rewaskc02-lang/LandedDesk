@@ -1,6 +1,6 @@
 import { Workspace } from "./workspace"
 
-export const metadata = { title: "New comparison · QuoteProof" }
+export const metadata = { title: "New comparison" }
 
 export default function ComparePage() {
   return <>

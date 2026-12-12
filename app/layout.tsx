@@ -4,7 +4,7 @@ import { Navigation } from "./navigation"
 import "./style.css"
 
 export const metadata: Metadata = {
-  title: "QuoteProof",
+  title: { default: "LandedDesk", template: "%s · LandedDesk" },
   description: "Compare supplier quotes by what the order actually costs.",
 }
 
@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <main className="shell" id="main-content">{children}</main>
     <footer className="footer">
       <div className="shell">
-        <span>QuoteProof</span>
+        <span>LandedDesk</span>
         <a href="https://github.com/Rewaskc02-lang/quoteproof">View source <span aria-hidden="true">↗</span></a>
       </div>
     </footer>

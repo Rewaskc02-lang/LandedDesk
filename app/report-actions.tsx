@@ -3,21 +3,13 @@
 import { useRef, useState } from "react"
 import type { Comparison } from "../lib/comparison"
 import { exportComparison } from "../lib/export"
+import { downloadCsv } from "./download-csv"
 
 export function ReportActions({ comparison, allowSave = false }: { comparison: Comparison; allowSave?: boolean }) {
   const request = useRef<{ comparison: Comparison; id: string } | null>(null)
   const [saved, setSaved] = useState<{ comparison: Comparison; href: string }>()
   const [message, setMessage] = useState("")
   const [busy, setBusy] = useState(false)
-
-  function download() {
-    const url = URL.createObjectURL(new Blob([exportComparison(comparison)], { type: "text/csv;charset=utf-8" }))
-    const link = document.createElement("a")
-    link.href = url
-    link.download = "quoteproof-comparison.csv"
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
 
   async function save() {
     if (request.current?.comparison !== comparison) request.current = { id: crypto.randomUUID(), comparison }
@@ -40,7 +32,7 @@ export function ReportActions({ comparison, allowSave = false }: { comparison: C
   }
 
   return <div className="report-actions">
-    <button type="button" className="secondary" onClick={download}>Export CSV</button>
+    <button type="button" className="secondary" onClick={() => downloadCsv(exportComparison(comparison), "landeddesk-comparison.csv")}>Export CSV</button>
     {allowSave && <button type="button" onClick={save} disabled={busy || comparison === saved?.comparison}>
       {busy ? "Saving…" : comparison === saved?.comparison ? "Saved" : "Save snapshot"}
     </button>}

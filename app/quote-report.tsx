@@ -1,4 +1,6 @@
 import { compare, money, type Charge, type Comparison, type Currency } from "../lib/comparison"
+import { OrderSheet } from "./order-sheet"
+import { ScenarioPlanner } from "./scenario-planner"
 
 function chargeLabel(charge: Charge, currency: Currency) {
   if (charge === "included") return "Included"
@@ -26,6 +28,7 @@ export function QuoteReport({ comparison, embedded = false }: { comparison: Comp
           <div><dt>Tax</dt><dd>{chargeLabel(quote.tax, quote.currency)}</dd></div>
           <div><dt>Request coverage</dt><dd>{covered} / {comparison.items.length} lines</dd></div>
         </dl>
+        {total !== null && <OrderSheet comparison={comparison} supplier={index === 0 ? 0 : 1} />}
       </section>
     })}
       <section className="decision" data-ranked={winner !== null} aria-label="Comparison result" aria-live="polite">
@@ -41,6 +44,7 @@ export function QuoteReport({ comparison, embedded = false }: { comparison: Comp
         </div>
       </section>
     </div>
+    <ScenarioPlanner comparison={comparison} />
     <div className="table-wrap" tabIndex={0} role="region" aria-label="Supplier comparison table">
       <ReportHeading className="section-title">Line-by-line comparison</ReportHeading>
       <table>
