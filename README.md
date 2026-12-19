@@ -6,6 +6,7 @@ The built-in sample compares ₹5,160 for 108 packed items with ₹5,000 for exa
 
 [Open the live sample](https://landeddesk.vercel.app/) · [Start a comparison](https://landeddesk.vercel.app/compare)
 
+- **Live quantity comparison** shows how pack sizes can change which supplier is cheaper. Try 100 and 108 handles on the homepage.
 - **What-if planner** recalculates pack quantities and compares each supplier against a budget. It uses the quoted tax and shipping amounts so the result is an estimate.
 - **Supplier order sheets** export one supplier’s confirmed items, ordered packs, surplus, and the cost breakdown. A quote must have complete matches, stock, and charges to produce a sheet.
 

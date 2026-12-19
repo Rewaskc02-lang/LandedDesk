@@ -1,30 +1,28 @@
-import Image from "next/image"
 import Link from "next/link"
 import { sample } from "../lib/sample"
+import { QuantityPreview } from "./quantity-preview"
 import { QuoteReport } from "./quote-report"
 
 export default function Home() {
   return <>
-    <section className="hero" aria-labelledby="home-title">
-      <div className="hero-copy">
-        <h1 id="home-title">Know the real cost<br className="hero-break" /> before you order<span>.</span></h1>
-        <p>Compare supplier quotes, test quantities against your budget, and download the packs to order.</p>
+    <section className="landing-intro" aria-labelledby="home-title">
+      <div className="intro-copy">
+        <h1 id="home-title">What will the order actually cost?</h1>
+        <p>Compare quotes on the same terms. See how pack sizes, shipping, and tax change the bill before you buy.</p>
         <div className="hero-actions">
-          <Link className="button" href="/compare">New comparison <span aria-hidden="true">↗</span></Link>
-          <a className="quiet-link" href="#sample">Explore the sample <span aria-hidden="true">↓</span></a>
+          <Link className="button" href="/compare">Start a comparison <span aria-hidden="true">↗</span></Link>
+          <a className="quiet-link" href="#sample">Inspect the quotes <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div className="hero-art" aria-hidden="true">
-        <Image src="/quoteproof-pixel.png" alt="" width={160} height={114} unoptimized priority />
-      </div>
+      <QuantityPreview comparison={sample} />
     </section>
     <section className="sample-section" id="sample" aria-labelledby="sample-title">
       <header className="section-heading">
         <div>
-          <h2 id="sample-title">Cabinet hardware order</h2>
-          <p>100 handles <span aria-hidden="true">/</span> Two suppliers <span aria-hidden="true">/</span> INR</p>
+          <h2 id="sample-title">The 100-handle order</h2>
+          <p>Matte black cabinet handles <span aria-hidden="true">/</span> Two suppliers</p>
         </div>
-        <span className="sample-tag"><span aria-hidden="true" /> Sample comparison</span>
+        <a className="quiet-link" href="/compare">Compare your own quotes <span aria-hidden="true">↗</span></a>
       </header>
       <QuoteReport comparison={sample} embedded />
     </section>
